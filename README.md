@@ -63,4 +63,4 @@ npm run build
 
 ## Disclaimer
 
-Use responsibly and follow your course/platform rules.
+For educational purposes only. Use responsibly and follow your course/platform rules.
