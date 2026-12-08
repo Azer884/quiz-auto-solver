@@ -70,7 +70,11 @@
       const que = el.closest('.que');
       if (!que) continue;
       if (el.type === 'radio' || el.type === 'checkbox') continue;
-      const question = findMoodleQuestionText(el) || cleanQuestionText(que.querySelector('.qtext')?.textContent || que.textContent || '');
+      let question = findMoodleQuestionText(el) || cleanQuestionText(que.querySelector('.qtext')?.textContent || que.textContent || '');
+      // include surrounding sentence/label context for blanks
+      const label = el.closest('label');
+      const ctx = cleanQuestionText((label?.textContent || el.parentElement?.textContent || '').trim());
+      if (ctx && ctx.length > question.length && ctx.includes('_____')) question = ctx;
       if (!question) continue;
 
       // group by question block + element
@@ -216,7 +220,12 @@
   }
 
   function cleanQuestionText(text) {
-    return text.replace(/\s+/g, ' ').trim().substring(0, 800);
+    return text
+      .replace(/Answer\s+Question\s+\d+/gi, '_____')
+      .replace(/Blank\s+\d+/gi, '_____')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .substring(0, 1200);
   }
 
   function findOptionText(input) {

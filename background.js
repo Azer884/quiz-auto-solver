@@ -20,12 +20,13 @@ async function callAI(provider, apiKey, model, questions, customPrompt) {
     return `Q${i + 1} (${kind}):\nQuestion: ${q.question}\nOptions:\n${optionsText}\nAnswer with ONLY the 0-based index${q.allowMultiple ? ' or JSON array of indices' : ''}.`;
   }).join('\n\n');
 
-  const messages = `You are solving a quiz. Be precise. Use the question wording carefully.
+  const messages = `You are solving a quiz. Be precise and use context from the question.
 Return ONLY a JSON array of answers in order, one entry per question.
 - For single-choice: return one 0-based index number.
 - For multiple-choice (checkboxes): return a JSON array of 0-based indices (all correct ones).
-- For fill-in-the-blank/text: return the exact text string to type. If multiple blanks, return an array of strings.
-Example: [1, "photosynthesis", [0,2], ["H2O","CO2"]]
+- For fill-in-the-blank/text: return the exact missing word/phrase to type (not option letters). If multiple blanks, return an array of strings.
+- If a blank refers to another question number, infer the correct term from context; do not copy unrelated answers.
+Example: [1, "algorithm", [0,2], ["H2O","CO2"]]
 
 ${questionBlocks}
 
