@@ -1,52 +1,51 @@
-# Quiz Auto Solver
+# Quiz Auto Solver (Chrome Extension)
 
-Chrome/Chromium extension that auto-fills Moodle/HTML quiz answers (radio, checkbox, text/select fill-in-the-blank) using an AI provider.
+Educational-purpose Chrome/Chromium extension that helps auto-fill quiz answers on Moodle/HTML quiz pages using an AI provider.
 
-## Features
+Supports:
+- Multiple choice (radio)
+- Checkboxes (multiple answers)
+- Fill-in-the-blank / text / textarea / select
 
-- Works on generic HTML quizzes and Moodle quiz pages
-- Supports single-choice, multiple-choice, and fill-in-the-blank/text/select questions
-- Popup controls: **Fill Answers**, **Stop**, and delay slider
-- Keyboard shortcut: `Alt+Shift+Q` (press again to stop)
-- Delay per question: `0-360s` (default `15s`, `0` = instant)
-- Providers: Gemini, Groq, OpenAI, Anthropic
-- API key stored locally in Chrome extension storage
+## Install (Chrome / Edge / Brave)
 
-## Install (Load Unpacked)
+No build required.
 
-1. Clone/download this repo.
-2. Open `chrome://extensions/`
-3. Enable **Developer mode**
-4. Click **Load unpacked**
-5. Select the `dist/` folder (or the repo root folder; `dist/` is the prebuilt extension)
+1. Download or clone this repository.
+2. Open the extensions page:
+   - Chrome: `chrome://extensions/`
+   - Edge: `edge://extensions/`
+   - Brave: `brave://extensions/`
+3. Turn on **Developer mode** (top-right).
+4. Click **Load unpacked**.
+5. Select the **`dist`** folder inside this project.
 
-## Configure
+The extension should now appear in your extensions list.
 
-1. Open the extension **Options** page
-2. Choose provider and paste API key
-3. (Optional) set model and delay per question
-4. Save
+## Setup (Required)
 
-Default models:
-- Gemini: `gemini-1.5-flash`
-- Groq: `openai/gpt-oss-120b`
-- OpenAI: `gpt-4o-mini`
-- Anthropic: `claude-3-haiku-20240307`
+1. Click the extension icon → **Options** (or open extension details → Extension options).
+2. Choose an AI provider: **Gemini**, **Groq**, **OpenAI**, or **Anthropic**.
+3. Paste your API key.
+4. (Optional) Choose model.
+5. (Optional) Set **Delay per question** (`0-360` seconds, default `15`; `0` = instant).
+6. Click **Save**.
 
-## Use
+## How to Use
 
-1. Open a quiz page
-2. Click the extension icon → **Fill Answers** (or press `Alt+Shift+Q`)
-3. To stop mid-run, click **Stop** or press `Alt+Shift+Q` again
+1. Open a quiz page.
+2. Click the extension icon → **Fill Answers**.
+   - Or press **`Alt+Shift+Q`**.
+3. To stop while it’s running, click **Stop** or press **`Alt+Shift+Q`** again.
 
-## Notes / Troubleshooting
+## Notes
 
-- After reloading the extension, refresh the quiz page once.
-- If shortcut doesn’t trigger, set it manually at `chrome://extensions/shortcuts`.
-- Wrong answers can happen (model-dependent). Use a stronger model for better accuracy.
-- `Permissions-Policy` warnings in the page console are usually from the website, not this extension.
+- After reloading/updating the extension, refresh the quiz page.
+- If the shortcut does not work, set it manually at `chrome://extensions/shortcuts`.
+- Accuracy depends on the model/provider and question clarity.
+- Page console warnings like `Permissions-Policy...` usually come from the website, not this extension.
 
-## Development
+## Build From Source (Optional)
 
 Source files are in the repo root; prebuilt extension is in `dist/`.
 
@@ -55,11 +54,13 @@ npm install
 npm run build
 ```
 
+Then load/reload the `dist/` folder in `chrome://extensions/`.
+
 ## Privacy
 
-- Your API key is stored in Chrome `storage.sync`.
-- Quiz text/options are sent only to the AI provider you configure.
-- No analytics/tracking.
+- API key is stored locally in Chrome extension storage (`storage.sync`).
+- Quiz content is sent only to the AI provider you configure.
+- No analytics or tracking.
 
 ## Disclaimer
 
