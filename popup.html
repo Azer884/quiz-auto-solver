@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Auto Solver</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 14px; width: 300px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1e293b; }
+    h1 { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+    .btn { width: 100%; padding: 10px 12px; font-size: 14px; font-weight: 500; border: none; border-radius: 8px; cursor: pointer; }
+    .btn-primary { background: #3b82f6; color: white; }
+    .btn-primary:hover { background: #2563eb; }
+    .btn-stop { background: #ef4444; color: white; margin-top: 8px; }
+    .btn-stop:hover { background: #dc2626; }
+    .row { margin-top: 10px; }
+    label { display: block; font-size: 12px; color: #475569; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; }
+    .meta { font-size: 11px; color: #64748b; margin-top: 6px; text-align: center; }
+    kbd { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; padding: 1px 5px; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <h1>Quiz Auto Solver</h1>
+  <button id="solve-btn" class="btn btn-primary">Fill Answers</button>
+  <button id="stop-btn" class="btn btn-stop">Stop</button>
+  <div class="row">
+    <label for="delay">Delay per question: <span id="delay-value">15</span>s</label>
+    <input type="range" id="delay" min="0" max="360" value="15" step="1">
+  </div>
+  <div class="meta">Shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> (press again to stop)</div>
+  <script src="popup.js"></script>
+</body>
+</html>

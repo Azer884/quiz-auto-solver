@@ -1,0 +1,14 @@
+{
+  "name": "quiz-auto-solver",
+  "version": "1.0.0",
+  "description": "Chrome extension to auto-fill quiz checkboxes using AI",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js --watch",
+    "zip": "node build.js --zip"
+  },
+  "devDependencies": {
+    "chokidar": "^3.6.0"
+  }
+}
