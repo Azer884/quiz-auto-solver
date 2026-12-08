@@ -415,6 +415,14 @@
       const delaySec = Math.min(360, Math.max(0, Number.isFinite(settings.solveDelaySec) ? settings.solveDelaySec : 15));
       log('Solve delay (sec):', delaySec);
 
+      const getDelayMs = (base) => {
+        if (!base || base <= 0) return 0;
+        if (base <= 3) return (base + Math.floor(Math.random() * 4)) * 1000; // +0..+3
+        const offset = Math.floor(Math.random() * 7) - 3; // -3..+3
+        const actual = Math.max(0, base + offset);
+        return actual * 1000;
+      };
+
       let filled = 0;
       for (let i = 0; i < questions.length; i++) {
         if (stopRequested) break;
@@ -423,10 +431,12 @@
         log(`Question ${i}: answer=`, answer, 'elements=', q.elements.length);
 
         if (delaySec > 0 && i > 0) {
-          showIndicator(`Waiting ${delaySec}s before question ${i + 1}/${questions.length}...`, 'info');
-          for (let s = 0; s < delaySec; s++) {
+          const waitMs = getDelayMs(delaySec);
+          showIndicator(`Waiting ${Math.round(waitMs/1000)}s before question ${i + 1}/${questions.length}...`, 'info');
+          const start = Date.now();
+          while (Date.now() - start < waitMs) {
             if (stopRequested) break;
-            await sleep(1000);
+            await sleep(200);
           }
           if (stopRequested) break;
         }

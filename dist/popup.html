@@ -25,8 +25,12 @@
   <button id="solve-btn" class="btn btn-primary">Fill Answers</button>
   <button id="stop-btn" class="btn btn-stop">Stop</button>
   <div class="row">
-    <label for="delay">Delay per question: <span id="delay-value">15</span>s</label>
-    <input type="range" id="delay" min="0" max="360" value="15" step="1">
+    <label for="delay">Delay per question (seconds)</label>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <input type="range" id="delay" min="0" max="360" value="15" step="1" style="flex:1;">
+      <input type="number" id="delay-number" min="0" max="360" value="15" style="width:72px;padding:6px;border:1px solid #cbd5e1;border-radius:6px;">
+    </div>
+    <div class="meta" style="margin-top:4px;">0 = instant. Non-zero uses random ±3s (1-3s use +0-3s).</div>
   </div>
   <div class="meta">Shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> (press again to stop)</div>
   <script src="popup.js"></script>
