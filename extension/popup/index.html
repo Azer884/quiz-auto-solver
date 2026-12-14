@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Auto Solver</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="./popup.js" defer></script>
+    <link rel="icon" type="image/png" href="../icon.png" />
+  </head>
+
+  <body>
+    <main>
+      <div class="header">
+        <div class="brand">
+          <img src="../icon.png" alt="Quiz Auto Solver icon" class="logo" />
+          <div>
+            <h1>Quiz Auto Solver</h1>
+            <p class="subtitle">Moodle / XMUM quiz helper</p>
+            <p id="version"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="settings" id="settings">
+        <div class="line center">
+          <label for="provider" class="textLabel">Provider:</label>
+          <select id="provider">
+            <option value="openai">OpenAI API</option>
+            <option value="groq" selected>Groq API</option>
+            <option value="ollama">Ollama local</option>
+          </select>
+        </div>
+        <div class="line center">
+          <label for="apiKey" class="textLabel">Api Key<span class="required">*</span>:</label>
+          <input id="apiKey" type="text" />
+        </div>
+        <div class="line center">
+          <label for="model" class="textLabel">GPT Model<span class="required">*</span>:</label>
+          <input type="text" id="model" list="models" value="openai/gpt-oss-120b" />
+          <datalist id="models"></datalist>
+          <button id="check-model" title="Test model" style="cursor:pointer;border:1px solid #dbe4f0;background:#f8fafc;border-radius:8px;padding:0.45rem 0.6rem;font-size:12px;">Test</button>
+        </div>
+      </div>
+
+      <!-- ADVANCED SETTINGS -->
+      <div class="settings" id="advanced-settings" style="display: none">
+        <div class="line center">
+          <label for="code" class="textLabel">Code:</label>
+          <input id="code" type="text" />
+        </div>
+        <div class="line center">
+          <label for="baseURL" class="textLabel">Base URL:</label>
+          <input id="baseURL" type="text" value="https://api.groq.com/openai/v1" />
+        </div>
+        <div class="line center">
+          <label for="maxTokens" class="textLabel">Max Tokens:</label>
+          <input id="maxTokens" type="number" />
+        </div>
+        <div class="line center" id="ollamaTimeout-line" style="display: none">
+          <label for="ollamaTimeout" class="textLabel">Ollama Timeout (sec, 0 = Esc):</label>
+          <input id="ollamaTimeout" type="number" min="0" />
+        </div>
+        <div class="line center" id="webSearch-line" style="display: none">
+          <input id="webSearch" type="checkbox" />
+          <label for="webSearch">Web search before answering</label>
+        </div>
+        <div class="line center" id="ragDocuments-line" style="display: none">
+          <input id="ragDocuments" type="checkbox" />
+          <label for="ragDocuments">Use uploaded documents</label>
+        </div>
+        <div class="line center" id="uploadDocs-line" style="display: none">
+          <input id="docUpload" type="file" multiple />
+        </div>
+        <div class="line center" id="manageDocs-line" style="display: none">
+          <button id="clearDocs" type="button">Clear uploaded docs</button>
+          <span id="docsCount"></span>
+        </div>
+      </div>
+
+      <!-- SWITCH SETTINGS MODE -->
+      <div class="line center mt">
+        <a id="switch-settings" href="#">Advanced settings</a>
+      </div>
+
+      <div class="line center-y mt">
+        <p><strong>Mode</strong></p>
+      </div>
+      <div class="line">
+        <ul id="mode" class="line center">
+          <li><button value="autocomplete">autocomplete</button></li>
+          <li>
+            <button value="clipboard" class="not-selected">clipboard</button>
+          </li>
+          <li>
+            <button value="question-to-answer" class="not-selected">question to answer</button>
+          </li>
+        </ul>
+      </div>
+      <div class="line mt center-y">
+        <p><strong>Options</strong></p>
+      </div>
+      <div class="line center" style="gap: 2rem">
+        <div class="col">
+          <div class="line">
+            <input id="logs" type="checkbox" />
+            <label for="logs">Console logs</label>
+          </div>
+          <div class="line">
+            <input id="title" type="checkbox" />
+            <label for="title">Title indication</label>
+          </div>
+          <div class="line">
+            <input id="cursor" type="checkbox" />
+            <label for="cursor">Cursor indication</label>
+          </div>
+          <div class="line">
+            <input id="timeout" type="checkbox" checked />
+            <label for="timeout">Request timeout</label>
+          </div>
+        </div>
+        <div class="col">
+          <div class="line">
+            <input id="typing" type="checkbox" checked />
+            <label for="typing">Typing effect</label>
+          </div>
+          <div class="line">
+            <input id="mouseover" type="checkbox" checked />
+            <label for="mouseover">Mouseover effect</label>
+          </div>
+          <div class="line">
+            <input id="infinite" type="checkbox" />
+            <label for="infinite">Infinite try</label>
+          </div>
+          <div class="line">
+            <input id="history" type="checkbox" />
+            <label for="history">Save history</label>
+          </div>
+          <!-- This option is only showed if the current version of the model support it -->
+          <div class="line" id="includeImages-line" style="display: none">
+            <input id="includeImages" type="checkbox" />
+            <label for="includeImages">Include images</label>
+          </div>
+        </div>
+      </div>
+      <p id="message">{Message}</p>
+      <div class="line center">
+        <button class="save">Save</button>
+      </div>
+      <div class="footer-note">Use for your own study/review. Provider keys stay in your browser storage.</div>
+    </main>
+  </body>
+</html>

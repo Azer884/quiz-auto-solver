@@ -1,14 +1,48 @@
 {
-  "name": "quiz-auto-solver",
-  "version": "1.0.0",
-  "description": "Chrome extension to auto-fill quiz checkboxes using AI",
-  "private": true,
+  "name": "moodlegpt",
+  "version": "1.1.6",
+  "description": "This extension allows you to hide CHAT-GPT in a Moodle quiz.",
   "scripts": {
-    "build": "node build.js",
-    "dev": "node build.js --watch",
-    "zip": "node build.js --zip"
+    "build": "npm run prettier && npm run lint && npm run fastBuild",
+    "fastBuild": "rollup -c",
+    "proxy": "node proxy/ollama-proxy.js",
+    "lint": "eslint . --ext .ts",
+    "prettier": "prettier --write ."
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yoannchb-pro/MoodleGPT.git"
+  },
+  "keywords": [
+    "solve",
+    "moodle",
+    "extension-chrome",
+    "quiz-solutions",
+    "chatgpt"
+  ],
+  "author": "yoannchb",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yoannchb-pro/MoodleGPT/issues"
+  },
+  "homepage": "https://github.com/yoannchb-pro/MoodleGPT#readme",
   "devDependencies": {
-    "chokidar": "^3.6.0"
+    "@eslint/js": "^9.32.0",
+    "@rollup/plugin-commonjs": "^28.0.6",
+    "@rollup/plugin-node-resolve": "^16.0.0",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^12.1.4",
+    "@types/chrome": "^0.1.1",
+    "@types/node": "^24.1.0",
+    "@typescript-eslint/eslint-plugin": "^8.26.1",
+    "@typescript-eslint/parser": "^8.38.0",
+    "eslint": "^9.32.0",
+    "eslint-config-prettier": "^10.1.8",
+    "openai": "^5.23.2",
+    "prettier": "^3.6.2",
+    "rollup": "^4.46.2",
+    "rollup-plugin-ts": "^3.2.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.38.0"
   }
 }
