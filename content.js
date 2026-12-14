@@ -341,7 +341,7 @@
     return Array.from(groups.values()).filter(g => g.options.length > 1);
   }
 
-  async function solveQuiz() {
+  async function solveQuiz(targetQue = null) {
     if (isProcessing) {
       stopRequested = true;
       log('Stop requested');
@@ -353,7 +353,10 @@
     try {
       showIndicator('Analyzing quiz...', 'info');
 
-      const questions = getQuizQuestions();
+      let questions = getQuizQuestions();
+      if (targetQue) {
+        questions = questions.filter(q => q.elements.some(e => targetQue.contains(e.element)));
+      }
       
       log('Detected questions:', questions.map(q => ({
         question: q.question.substring(0, 100),
@@ -541,6 +544,19 @@
     if (e.key === 'Alt') keyState.Alt = false;
   }
 
+  function handleQuestionClick(e) {
+    const target = e.target;
+    if (!target || !target.closest) return;
+    const qtext = target.closest('.qtext, .questiontext, .formulation .qtext, .que h3, .que .content .qtext');
+    if (!qtext) return;
+    const que = qtext.closest('.que, .question, [class*="que"]');
+    if (!que) return;
+    e.preventDefault();
+    e.stopPropagation();
+    solveQuiz(que);
+  }
+
+  document.addEventListener('click', handleQuestionClick, true);
   document.addEventListener('keydown', handleKeydown, true);
   document.addEventListener('keyup', handleKeyup, true);
   window.addEventListener('keydown', handleKeydown, true);
