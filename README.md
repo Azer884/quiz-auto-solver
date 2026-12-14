@@ -145,6 +145,6 @@ Then load/reload the `dist/` folder in `chrome://extensions/`.
 - Quiz content is sent only to the AI provider you configure.
 - No analytics or tracking.
 
-## Disclaimer
+## Disclaimer!
 
-For educational purposes only. Use responsibly and follow your course/platform rules.
+I hereby declare that I am not responsible for any misuse or illegal activities carried out using my program. The code is provided for educational and research purposes only, and any use of it outside of these purposes is at the user's own risk.
